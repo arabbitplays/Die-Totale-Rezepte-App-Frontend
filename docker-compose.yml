@@ -1,0 +1,10 @@
+services:
+  dtra_frontend:
+    build:
+      context: .
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8081}
+    image: dtra-frontend
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
